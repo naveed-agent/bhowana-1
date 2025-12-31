@@ -1,65 +1,130 @@
-import Image from "next/image";
+'use client'
+import React, { useState } from 'react'
 
-export default function Home() {
+const page = () => {
+  const [showLogin, setShowLogin] = useState(false)
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div><figure className="flex flex-col items-center text-center
+ w-full min-h-screen bg-slate-100 bg-[url('/blk.png')] bg-cover bg-center rounded-xl p-8 md:p-0 dark:bg-slate-800">
+  <img className="w-42 h-42 rounded-full object-cover mb-6" src="/one.png" alt="" width="384" height="512"/>
+  <h2 className="text-2xl font-bold text-white mt-2">AI ONE</h2>
+  <button
+  onClick={() => setShowLogin(true)}
+  className="mt-6 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+>
+  Login
+</button>
+{showLogin && (
+  <div className="mt-6 bg-black p-6 rounded-lg shadow-lg w-full max-w-sm">
+    
+    <h3 className="text-xl font-bold mb-4 text-black text-center">
+      Login
+    </h3>
+
+    <input
+      type="text"
+      placeholder="Email or Username"
+      className="w-full mb-3 px-4 py-2 border rounded-lg"
+    />
+
+    <input
+      type="password"
+      placeholder="Password"
+      className="w-full mb-4 px-4 py-2 border rounded-lg"
+    />
+
+    <button
+      className="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+    >
+      Login
+    </button>
+
+    {/* Social Login */}
+    <div className="mt-4 space-y-2">
+      <button className="w-full py-2 bg-red-500 text-white rounded-lg">
+        Continue with Google
+      </button>
+
+      <button className="w-full py-2 bg-blue-800 text-white rounded-lg">
+        Continue with Facebook
+      </button>
     </div>
-  );
+
+  </div>
+)}
+   <p className="text-lg text-slate-200"></p>
+  <div className="pt-6 md:p-8 text-center md:text-left space-y-4">
+    <blockquote>
+      <p className="text-lg font-EXTRALARGE">
+        
+      </p>
+    </blockquote>
+   {/* Services Section */}
+<div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+
+  {/* AI Automation */}
+  <div className="group p-6 rounded-2xl 
+  bg-gradient-to-b from-[#0b1220] to-[#0a1020]
+  border border-[#1f2a44]
+  hover:border-[#6c7cff]
+  hover:shadow-[0_0_40px_#6c7cff30]
+  transition-all duration-300">
+    
+    <h3 className="text-lg font-semibold text-[#6c7cff] mb-2">
+      AI Automation
+    </h3>
+    <p className="text-slate-400 text-sm">
+      Smart workflows to save time and boost productivity.
+    </p>
+  </div>
+
+  {/* Chatbots */}
+  <div className="group p-6 rounded-2xl 
+  bg-gradient-to-b from-[#0b1220] to-[#0a1020]
+  border border-[#1f2a44]
+  hover:border-[#6c7cff]
+  hover:shadow-[0_0_40px_#6c7cff30]
+  transition-all duration-300">
+    
+    <h3 className="text-lg font-semibold text-[#6c7cff] mb-2">
+      Chatbots
+    </h3>
+    <p className="text-slate-400 text-sm">
+      Modern chatbots for websites and businesses.
+    </p>
+  </div>
+
+  {/* Agentic AI */}
+  <div className="group p-6 rounded-2xl 
+  bg-gradient-to-b from-[#0b1220] to-[#0a1020]
+  border border-[#1f2a44]
+  hover:border-[#6c7cff]
+  hover:shadow-[0_0_40px_#6c7cff30]
+  transition-all duration-300">
+    
+    <h3 className="text-lg font-semibold text-[#6c7cff] mb-2">
+      Agentic AI
+    </h3>
+    <p className="text-slate-400 text-sm">
+      AI agents that think, plan, and act.
+    </p>
+  </div>
+
+</div>
+
+
+    <figcaption className="font-medium">
+      <div className="text-sky-500 dark:text-sky-400">
+        
+      </div>
+      <div className="text-slate-700 dark:text-slate-500">
+        
+      </div>
+       
+    </figcaption>
+  </div>
+</figure></div>
+  )
 }
+
+export default page
